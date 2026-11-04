@@ -250,7 +250,8 @@
                     }
                     const tags = page.body.classList;
                     card.classList.add(tags.contains('tag-fiction') ? 'kg-bookmark-fiction' : 'kg-bookmark-nonfiction');
-                    card.classList.toggle('is-thin', tags.contains('tag-hash-thin'));
+                    card.classList.toggle('is-slim', tags.contains('tag-hash-slim') || tags.contains('tag-hash-thin'));
+                    card.classList.toggle('is-thick', tags.contains('tag-hash-thick'));
                     thumb.sizes = '120px';
                     thumb.srcset = cover.getAttribute('srcset') || '';
                     thumb.src = cover.getAttribute('src');

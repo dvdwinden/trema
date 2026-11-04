@@ -108,7 +108,7 @@
                     </div>
                     
                     {{#if feature_image}}
-                        <div class="author-post-image {{#has tag="fiction"}}author-post-image-fiction{{else}}author-post-image-nonfiction{{/has}}{{#has tag="#thin, hash-thin"}} is-thin{{/has}}">
+                        <div class="author-post-image {{#has tag="fiction"}}author-post-image-fiction{{else}}author-post-image-nonfiction{{/has}}{{#has tag="#slim, hash-slim, #thin, hash-thin"}} is-slim{{/has}}{{#has tag="#thick, hash-thick"}} is-thick{{/has}}">
                             <img
                                 srcset="{{img_url feature_image size="s" format="webp"}} 300w,
                                         {{img_url feature_image size="m" format="webp"}} 600w,

@@ -1301,12 +1301,6 @@ form.error .message-error {
     --glow: rgba(255, 255, 255, 0);
     --core: rgba(40, 40, 40, 0.18);
     --tail: rgba(40, 40, 40, 0.28);
-    --cx: 0.0936;
-    --cy: 0.0811;
-    --cb: 0.0396;
-    --tx: 0.1479;
-    --ty: 0.1163;
-    --tb: 0.14;
 }
 
 .article-image figcaption {
@@ -1327,65 +1321,6 @@ form.error .message-error {
     --glow: rgba(255, 255, 255, 0);
     --core: rgba(0, 0, 0, 0.4);
     --tail: rgba(0, 0, 0, 0.55);
-    --cx: 0.0936;
-    --cy: 0.0811;
-    --cb: 0.0396;
-    --tx: 0.1479;
-    --ty: 0.1163;
-    --tb: 0.14;
-}
-
-/* Thin books (internal tag #thin): shorter shadow */
-.post-image-card-fiction.is-thin .post-image img,
-.tag-post-image-fiction.is-thin img,
-.author-post-image-fiction.is-thin img {
-    --glow: rgba(255, 255, 255, 0.5);
-    --core: rgba(45, 48, 30, 0.22);
-    --tail: rgba(45, 48, 30, 0.44);
-    --cx: 0.0585;
-    --cy: 0.0507;
-    --cb: 0.0304;
-    --tx: 0.1096;
-    --ty: 0.0862;
-    --tb: 0.1218;
-}
-
-.post-image-card-nonfiction.is-thin .post-image img,
-.tag-post-image-nonfiction.is-thin img,
-.author-post-image-nonfiction.is-thin img {
-    --glow: rgba(255, 255, 255, 0.5);
-    --core: rgba(35, 47, 61, 0.22);
-    --tail: rgba(35, 47, 61, 0.44);
-    --cx: 0.0585;
-    --cy: 0.0507;
-    --cb: 0.0304;
-    --tx: 0.1096;
-    --ty: 0.0862;
-    --tb: 0.1218;
-}
-
-.article-image.is-thin img {
-    --glow: rgba(255, 255, 255, 0);
-    --core: rgba(40, 40, 40, 0.18);
-    --tail: rgba(40, 40, 40, 0.28);
-    --cx: 0.0585;
-    --cy: 0.0507;
-    --cb: 0.0304;
-    --tx: 0.1096;
-    --ty: 0.0862;
-    --tb: 0.1218;
-}
-
-.read-more-item-link.is-thin img {
-    --glow: rgba(255, 255, 255, 0);
-    --core: rgba(0, 0, 0, 0.4);
-    --tail: rgba(0, 0, 0, 0.55);
-    --cx: 0.0585;
-    --cy: 0.0507;
-    --cb: 0.0304;
-    --tx: 0.1096;
-    --ty: 0.0862;
-    --tb: 0.1218;
 }
 
 /* Random posts styling */
@@ -3455,45 +3390,11 @@ nav.pagination a:hover {
         --glow: rgba(255, 255, 255, 0.5);
         --core: rgba(45, 48, 30, 0.22);
         --tail: rgba(45, 48, 30, 0.44);
-        --cx: 0.0936;
-        --cy: 0.0811;
-        --cb: 0.0396;
-        --tx: 0.1479;
-        --ty: 0.1163;
-        --tb: 0.14;
-    }
-    body.post-template.tag-fiction .article-image.is-thin img {
-        --glow: rgba(255, 255, 255, 0.5);
-        --core: rgba(45, 48, 30, 0.22);
-        --tail: rgba(45, 48, 30, 0.44);
-        --cx: 0.0585;
-        --cy: 0.0507;
-        --cb: 0.0304;
-        --tx: 0.1096;
-        --ty: 0.0862;
-        --tb: 0.1218;
     }
     body.post-template.tag-non-fiction .article-image img {
         --glow: rgba(255, 255, 255, 0.5);
         --core: rgba(35, 47, 61, 0.22);
         --tail: rgba(35, 47, 61, 0.44);
-        --cx: 0.0936;
-        --cy: 0.0811;
-        --cb: 0.0396;
-        --tx: 0.1479;
-        --ty: 0.1163;
-        --tb: 0.14;
-    }
-    body.post-template.tag-non-fiction .article-image.is-thin img {
-        --glow: rgba(255, 255, 255, 0.5);
-        --core: rgba(35, 47, 61, 0.22);
-        --tail: rgba(35, 47, 61, 0.44);
-        --cx: 0.0585;
-        --cy: 0.0507;
-        --cb: 0.0304;
-        --tx: 0.1096;
-        --ty: 0.0862;
-        --tb: 0.1218;
     }
 }
 
@@ -3504,12 +3405,6 @@ nav.pagination a:hover {
     --glow: rgba(255, 255, 255, 0.5);
     --core: rgba(45, 48, 30, 0.22);
     --tail: rgba(45, 48, 30, 0.44);
-    --cx: 0.0936;
-    --cy: 0.0811;
-    --cb: 0.0396;
-    --tx: 0.1479;
-    --ty: 0.1163;
-    --tb: 0.14;
 }
 
 .post-image-card-nonfiction .post-image img,
@@ -3518,12 +3413,6 @@ nav.pagination a:hover {
     --glow: rgba(255, 255, 255, 0.5);
     --core: rgba(35, 47, 61, 0.22);
     --tail: rgba(35, 47, 61, 0.44);
-    --cx: 0.0936;
-    --cy: 0.0811;
-    --cb: 0.0396;
-    --tx: 0.1479;
-    --ty: 0.1163;
-    --tb: 0.14;
 }
 
 .author-post-author {
@@ -3782,6 +3671,39 @@ nav.pagination a:hover {
     .read-more-item-link img { --w: 100px; }
 }
 
+/* Book thickness. A thicker book sits higher off the table and casts a longer shadow.
+   Every ratio is a share of the cover's width, matching the effect styles in the Figma
+   Instagram file: Thin for most paperbacks, Slim (internal tag #slim; #thin still works)
+   for books under about 150 pages, Thick (internal tag #thick) for hardcovers.
+   The ratios are inherited, so they're set on the cover's container, not the image. */
+:root {
+    --cx: 0.0936;
+    --cy: 0.0811;
+    --cb: 0.0396;
+    --tx: 0.1479;
+    --ty: 0.1163;
+    --tb: 0.14;
+}
+
+.is-slim {
+    --cx: 0.0585;
+    --cy: 0.0507;
+    --cb: 0.0304;
+    --tx: 0.1096;
+    --ty: 0.0862;
+    --tb: 0.1218;
+}
+
+/* PROVISIONAL: scaled up from Thin until matched to the Figma Thick style */
+.is-thick {
+    --cx: 0.1217;
+    --cy: 0.1054;
+    --cb: 0.0455;
+    --tx: 0.1849;
+    --ty: 0.1454;
+    --tb: 0.154;
+}
+
 .post-image-card .post-image img,
 .tag-post-image img,
 .author-post-image img,
@@ -3861,12 +3783,6 @@ nav.pagination a:hover {
     /* Lift with top, not transform: Safari clips drop-shadows on transformed layers */
     transition: top 0.3s ease-in-out;
     --glow: rgba(255, 255, 255, 0.5);
-    --cx: 0.0936;
-    --cy: 0.0811;
-    --cb: 0.0396;
-    --tx: 0.1479;
-    --ty: 0.1163;
-    --tb: 0.14;
 }
 
 .kg-bookmark-book:not(.is-loaded) .kg-bookmark-thumbnail img {
@@ -3885,15 +3801,6 @@ nav.pagination a:hover {
 .kg-bookmark-card.kg-bookmark-nonfiction .kg-bookmark-thumbnail img {
     --core: rgba(35, 47, 61, 0.22);
     --tail: rgba(35, 47, 61, 0.44);
-}
-
-.kg-bookmark-card.kg-bookmark-book.is-thin .kg-bookmark-thumbnail img {
-    --cx: 0.0585;
-    --cy: 0.0507;
-    --cb: 0.0304;
-    --tx: 0.1096;
-    --ty: 0.0862;
-    --tb: 0.1218;
 }
 
 /* Dark Mode
@@ -4077,74 +3984,18 @@ nav.pagination a:hover {
         --glow: rgba(255, 255, 255, 0.06);
         --core: rgba(0, 0, 0, 0.4);
         --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0936;
-        --cy: 0.0811;
-        --cb: 0.0396;
-        --tx: 0.1479;
-        --ty: 0.1163;
-        --tb: 0.14;
     }
 
     .article-image img {
         --glow: rgba(255, 255, 255, 0);
         --core: rgba(0, 0, 0, 0.4);
         --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0936;
-        --cy: 0.0811;
-        --cb: 0.0396;
-        --tx: 0.1479;
-        --ty: 0.1163;
-        --tb: 0.14;
     }
 
     .read-more-item-link img {
         --glow: rgba(255, 255, 255, 0);
         --core: rgba(0, 0, 0, 0.4);
         --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0936;
-        --cy: 0.0811;
-        --cb: 0.0396;
-        --tx: 0.1479;
-        --ty: 0.1163;
-        --tb: 0.14;
-    }
-
-    .post-image-card.is-thin .post-image img,
-    .tag-post-image.is-thin img,
-    .author-post-image.is-thin img {
-        --glow: rgba(255, 255, 255, 0.06);
-        --core: rgba(0, 0, 0, 0.4);
-        --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0585;
-        --cy: 0.0507;
-        --cb: 0.0304;
-        --tx: 0.1096;
-        --ty: 0.0862;
-        --tb: 0.1218;
-    }
-
-    .article-image.is-thin img {
-        --glow: rgba(255, 255, 255, 0);
-        --core: rgba(0, 0, 0, 0.4);
-        --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0585;
-        --cy: 0.0507;
-        --cb: 0.0304;
-        --tx: 0.1096;
-        --ty: 0.0862;
-        --tb: 0.1218;
-    }
-
-    .read-more-item-link.is-thin img {
-        --glow: rgba(255, 255, 255, 0);
-        --core: rgba(0, 0, 0, 0.4);
-        --tail: rgba(0, 0, 0, 0.55);
-        --cx: 0.0585;
-        --cy: 0.0507;
-        --cb: 0.0304;
-        --tx: 0.1096;
-        --ty: 0.0862;
-        --tb: 0.1218;
     }
 
     /* Article pages take the shelf tint, as in light mode: a dark blue or olive behind the
@@ -4215,9 +4066,7 @@ nav.pagination a:hover {
 
     /* The cover gets the same soft glow the covers have on the listing cards */
     body.post-template.tag-fiction .article-image img,
-    body.post-template.tag-non-fiction .article-image img,
-    body.post-template.tag-fiction .article-image.is-thin img,
-    body.post-template.tag-non-fiction .article-image.is-thin img {
+    body.post-template.tag-non-fiction .article-image img {
         --glow: rgba(255, 255, 255, 0.06);
     }
 
