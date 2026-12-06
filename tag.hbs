@@ -3,6 +3,9 @@
 <main id="site-main" class="site-main">
 <section class="tag-header">
     <div class="container">
+        {{!-- A reading figure in the open corner of the two shelf pages --}}
+        {{#match tag.slug "fiction"}}<span class="spot spot-shelf" aria-hidden="true"></span>{{/match}}
+        {{#match tag.slug "non-fiction"}}<span class="spot spot-shelf" aria-hidden="true"></span>{{/match}}
         {{#if tag.feature_image}}
             <img
                 class="tag-feature-image"

@@ -1035,6 +1035,157 @@ blockquote p {
     margin-bottom: 4rem;
 }
 
+/* Spot illustrations (prototype)
+/* ---------------------------------------------------------- */
+/* Joren's reading figures. Each one is a mask over a flat colour, so a single ink follows
+   the page: it sits on the fiction and non-fiction tints and turns light in dark mode.
+   Set --illustration-ink on :root to try another colour (deep blue, oxblood, brown). */
+.spot {
+    display: block;
+    height: var(--spot-height, 6rem);
+    background-color: var(--illustration-ink, var(--color-base));
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+    pointer-events: none;
+}
+
+.spot-prone     { -webkit-mask-image: url("../images/illustrations/prone.webp");     mask-image: url("../images/illustrations/prone.webp");     aspect-ratio: 1216 / 438; }
+.spot-reclining { -webkit-mask-image: url("../images/illustrations/reclining.webp"); mask-image: url("../images/illustrations/reclining.webp"); aspect-ratio: 1184 / 524; }
+.spot-sideways  { -webkit-mask-image: url("../images/illustrations/sideways.webp");  mask-image: url("../images/illustrations/sideways.webp");  aspect-ratio: 1654 / 508; }
+.spot-curled    { -webkit-mask-image: url("../images/illustrations/curled.webp");    mask-image: url("../images/illustrations/curled.webp");    aspect-ratio: 502 / 1078; }
+.spot-perched   { -webkit-mask-image: url("../images/illustrations/perched.webp");   mask-image: url("../images/illustrations/perched.webp");   aspect-ratio: 488 / 1112; }
+.spot-leaning   { -webkit-mask-image: url("../images/illustrations/leaning.webp");   mask-image: url("../images/illustrations/leaning.webp");   aspect-ratio: 660 / 1090; }
+.spot-huddled   { -webkit-mask-image: url("../images/illustrations/huddled.webp");   mask-image: url("../images/illustrations/huddled.webp");   aspect-ratio: 592 / 952; }
+
+/* Homepage hero: a figure above the headline, centred with it. Wide screens get someone
+   lying down, narrow ones someone standing up. The hero grows to fit; the extra class
+   outweighs the fixed heights set elsewhere. */
+.site-main .homepage-hero {
+    height: auto;
+    min-height: 72vh;
+    padding: 4rem 0;
+}
+
+.spot-hero {
+    --spot-height: 8.5rem;
+    margin: 0 auto 2.5rem;
+    -webkit-mask-image: url("../images/illustrations/prone.webp");
+    mask-image: url("../images/illustrations/prone.webp");
+    aspect-ratio: 1216 / 438;
+}
+
+/* Homepage count and 404: a small spot above a centred block of text */
+.spot-browse,
+.spot-error {
+    --spot-height: 12rem;
+    margin: 0 auto 3rem;
+}
+
+/* Shelf pages (fiction, non-fiction): the standing figure in the open top right corner,
+   centred over the 280px column of covers below. The box is wider than the figure so a
+   short ground line fits under the feet and keeps the figure from floating. */
+.tag-header .container {
+    position: relative;
+}
+
+.spot-shelf {
+    --spot-height: 19rem;
+    position: absolute;
+    top: -1rem;
+    right: calc(4vw + 140px);
+    translate: 50% 0;
+    width: calc(var(--spot-height) * 0.9);
+    -webkit-mask-image: url("../images/illustrations/leaning.webp"), linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3));
+    mask-image: url("../images/illustrations/leaning.webp"), linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3));
+    -webkit-mask-size: auto 100%, 72% 1px;
+    mask-size: auto 100%, 72% 1px;
+    -webkit-mask-position: center top, 18% calc(100% - var(--spot-height) * 0.014);
+    mask-position: center top, 18% calc(100% - var(--spot-height) * 0.014);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/* Subscribe card: sits on the top right corner, one leg hanging down the outside */
+.post-subscribe-card {
+    position: relative;
+}
+
+.spot-subscribe {
+    --spot-height: 13.5rem;
+    position: absolute;
+    top: calc(var(--spot-height) * -0.615);
+    right: calc(var(--spot-height) * -0.165);
+    -webkit-mask-image: url("../images/illustrations/perched.webp");
+    mask-image: url("../images/illustrations/perched.webp");
+    aspect-ratio: 488 / 1112;
+}
+
+/* The first divider in a post becomes a figure lying on the rule: one pose for fiction,
+   another for non-fiction. The rule keeps the weight of a plain hr. */
+.gh-content > hr:first-of-type {
+    --spot-height: 6.75rem;
+    height: var(--spot-height);
+    border: 0;
+    opacity: 1;
+    background-color: var(--illustration-ink, var(--color-base));
+    -webkit-mask-image: url("../images/illustrations/reclining.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
+    mask-image: url("../images/illustrations/reclining.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
+    -webkit-mask-size: auto 100%, 100% 1px;
+    mask-size: auto 100%, 100% 1px;
+    -webkit-mask-position: center 0.3rem, center bottom;
+    mask-position: center 0.3rem, center bottom;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+body.tag-non-fiction .gh-content > hr:first-of-type {
+    -webkit-mask-image: url("../images/illustrations/sideways.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
+    mask-image: url("../images/illustrations/sideways.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
+}
+
+@media (max-width: 800px) {
+    .site-main .homepage-hero {
+        min-height: 42vh;
+        padding: 1.5rem 0 3rem;
+    }
+
+    .spot-hero {
+        --spot-height: 7rem;
+        margin-bottom: 1.25rem;
+        -webkit-mask-image: url("../images/illustrations/leaning.webp");
+        mask-image: url("../images/illustrations/leaning.webp");
+        aspect-ratio: 660 / 1090;
+    }
+
+    .spot-browse,
+    .spot-error {
+        --spot-height: 9rem;
+        margin-bottom: 2.25rem;
+    }
+
+    /* Beside the shelf title, above the description */
+    .spot-shelf {
+        --spot-height: 7rem;
+        top: -2rem;
+        right: 4vw;
+        translate: none;
+    }
+
+    /* No room beside the card for a hanging leg, so someone lies along its top edge */
+    .spot-subscribe {
+        --spot-height: 3.25rem;
+        top: calc(var(--spot-height) * -0.95);
+        right: 1.25rem;
+        -webkit-mask-image: url("../images/illustrations/prone.webp");
+        mask-image: url("../images/illustrations/prone.webp");
+        aspect-ratio: 1216 / 438;
+    }
+
+    .gh-content > hr:first-of-type {
+        --spot-height: 4.75rem;
+    }
+}
+
 /* Post Subscribe (below every post)
 /* ---------------------------------------------------------- */
 /* Same box as .gh-content so the card lines up with the text column above it */

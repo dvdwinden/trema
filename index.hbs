@@ -4,7 +4,7 @@
     <div class="container">
 
         <section class="homepage-hero">
-            <h1 class="homepage-headline">Short writing about books worth reading</h1>
+            <h1 class="homepage-headline"><span class="spot spot-hero" aria-hidden="true"></span>Short writing about books worth reading</h1>
             {{^@member}}
             <div class="homepage-subscribe">
                 <form data-members-form="subscribe">
@@ -63,6 +63,7 @@
         {{/get}}
 
         <section class="browse-collections">
+            <span class="spot spot-curled spot-browse" aria-hidden="true"></span>
             <p class="browse-text">
                 This publication holds
                 {{#get "posts" limit="1"}}{{meta.pagination.total}}{{/get}} books.<br>
