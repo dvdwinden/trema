@@ -1057,9 +1057,8 @@ blockquote p {
 .spot-leaning   { -webkit-mask-image: url("../images/illustrations/leaning.webp");   mask-image: url("../images/illustrations/leaning.webp");   aspect-ratio: 660 / 1090; }
 .spot-huddled   { -webkit-mask-image: url("../images/illustrations/huddled.webp");   mask-image: url("../images/illustrations/huddled.webp");   aspect-ratio: 592 / 952; }
 
-/* Homepage hero: a figure above the headline, centred with it. Wide screens get someone
-   lying down, narrow ones someone standing up. The hero grows to fit; the extra class
-   outweighs the fixed heights set elsewhere. */
+/* Homepage hero: someone lying down above the headline, centred with it. The hero grows
+   to fit; the extra class outweighs the fixed heights set elsewhere. */
 .site-main .homepage-hero {
     height: auto;
     min-height: 72vh;
@@ -1121,9 +1120,12 @@ blockquote p {
 }
 
 /* The first divider in a post becomes a figure lying on the rule: one pose for fiction,
-   another for non-fiction. The rule keeps the weight of a plain hr. */
+   another for non-fiction. The rule keeps the weight of a plain hr. --spot-drop is the
+   empty margin under the drawing, as a share of its height, so the figure rests on the
+   rule at any size instead of being cut by it. */
 .gh-content > hr:first-of-type {
     --spot-height: 6.75rem;
+    --spot-drop: 0.034;
     height: var(--spot-height);
     border: 0;
     opacity: 1;
@@ -1132,56 +1134,70 @@ blockquote p {
     mask-image: url("../images/illustrations/reclining.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
     -webkit-mask-size: auto 100%, 100% 1px;
     mask-size: auto 100%, 100% 1px;
-    -webkit-mask-position: center 0.3rem, center bottom;
-    mask-position: center 0.3rem, center bottom;
+    -webkit-mask-position: center calc(var(--spot-height) * var(--spot-drop)), center bottom;
+    mask-position: center calc(var(--spot-height) * var(--spot-drop)), center bottom;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
 }
 
 body.tag-non-fiction .gh-content > hr:first-of-type {
+    --spot-drop: 0.012;
     -webkit-mask-image: url("../images/illustrations/sideways.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
     mask-image: url("../images/illustrations/sideways.webp"), linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
 }
 
 @media (max-width: 800px) {
     .site-main .homepage-hero {
-        min-height: 42vh;
-        padding: 1.5rem 0 3rem;
+        min-height: 0;
+        padding: 2.5rem 0 3.5rem;
     }
 
+    /* The same figure as on wide screens, lying on the headline and never wider than it */
     .spot-hero {
-        --spot-height: 7rem;
-        margin-bottom: 1.25rem;
-        -webkit-mask-image: url("../images/illustrations/leaning.webp");
-        mask-image: url("../images/illustrations/leaning.webp");
-        aspect-ratio: 660 / 1090;
+        width: min(100%, 20rem);
+        height: auto;
+        margin-bottom: 0.75rem;
     }
 
     .spot-browse,
     .spot-error {
-        --spot-height: 9rem;
-        margin-bottom: 2.25rem;
+        --spot-height: 10rem;
+        margin-bottom: 2rem;
     }
 
-    /* Beside the shelf title, above the description */
+    /* Beside the shelf title, above the description. The ground line runs along the
+       baseline of the book count. */
     .spot-shelf {
-        --spot-height: 7rem;
-        top: -2rem;
+        --spot-height: 7.5rem;
+        top: -3.1rem;
         right: 4vw;
         translate: none;
     }
 
-    /* No room beside the card for a hanging leg, so someone lies along its top edge */
+    /* No room beside the card for a hanging leg, so someone lies back on the middle of
+       its top edge */
     .spot-subscribe {
-        --spot-height: 3.25rem;
-        top: calc(var(--spot-height) * -0.95);
-        right: 1.25rem;
-        -webkit-mask-image: url("../images/illustrations/prone.webp");
-        mask-image: url("../images/illustrations/prone.webp");
-        aspect-ratio: 1216 / 438;
+        --spot-height: 5rem;
+        top: calc(var(--spot-height) * -0.962);
+        right: auto;
+        left: 50%;
+        translate: -50% 0;
+        -webkit-mask-image: url("../images/illustrations/reclining.webp");
+        mask-image: url("../images/illustrations/reclining.webp");
+        aspect-ratio: 1184 / 524;
+    }
+
+    /* Room above the card for the figure lying on it */
+    .post-subscribe-card {
+        margin-top: 1rem;
     }
 
     .gh-content > hr:first-of-type {
+        --spot-height: 6rem;
+    }
+
+    /* The sideways figure is much longer, so it gets less height to stay inside the column */
+    body.tag-non-fiction .gh-content > hr:first-of-type {
         --spot-height: 4.75rem;
     }
 }
