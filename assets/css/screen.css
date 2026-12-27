@@ -3033,25 +3033,23 @@ nav.pagination a:hover {
         display: none;
     }
 
-    .tag-post-image {
+    /* Same card as the homepage: the cover sets the height. Scoped to .tag-feed so it
+       beats the desktop size container under "Book light" further down. */
+    .tag-feed .tag-post-image {
         order: -1;
         width: 100%;
         height: auto;
-        max-width: none;
         margin-bottom: 1.5rem;
-        aspect-ratio: 16/9;
-    }
-
-    .tag-post-image {
-        padding: 1.5rem;
+        padding: 2rem;
         container-type: inline-size;
     }
 
-    /* 16:9 box minus padding; a % max-height doesn't resolve against aspect-ratio */
-    .tag-post-image img {
-        max-height: calc((100cqw + 3rem) * 0.5625 - 3rem);
+    .tag-feed .tag-post-image img {
+        --w: 64cqw;
+        max-width: 64%;
+        max-height: none;
     }
-    
+
     .tag-post-title {
         font-size: 1.75rem;
         order: 1;
@@ -3580,25 +3578,22 @@ nav.pagination a:hover {
         display: none;
     }
     
-    .author-post-image {
+    /* Same card as the homepage, as on tag pages */
+    .author-feed .author-post-image {
         order: -1;
         width: 100%;
         height: auto;
-        max-width: none;
         margin-bottom: 1.5rem;
-        aspect-ratio: 16/9;
-    }
-
-    .author-post-image {
-        padding: 1.5rem;
+        padding: 2rem;
         container-type: inline-size;
     }
 
-    /* 16:9 box minus padding; a % max-height doesn't resolve against aspect-ratio */
-    .author-post-image img {
-        max-height: calc((100cqw + 3rem) * 0.5625 - 3rem);
+    .author-feed .author-post-image img {
+        --w: 64cqw;
+        max-width: 64%;
+        max-height: none;
     }
-    
+
     .author-post-title {
         font-size: 2rem;
         line-height: 1.1;
@@ -3638,6 +3633,27 @@ nav.pagination a:hover {
     
     .author-post-tags .tag-separator {
         font-size: 1rem;
+    }
+}
+
+/* Two columns between phone and desktop, like the homepage grid */
+@media (min-width: 601px) and (max-width: 800px) {
+    .tag-feed .container,
+    .author-feed .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem 1.5rem;
+    }
+
+    .tag-feed .tag-post-item,
+    .author-feed .author-post-item {
+        border-bottom: none;
+        padding: 0;
+    }
+
+    .tag-feed .pagination,
+    .author-feed .pagination {
+        grid-column: 1 / -1;
     }
 }
 
